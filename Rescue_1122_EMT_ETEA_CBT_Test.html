@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2447">
+<title>Rescue 1122 EMT – ETEA CBT Practice Test</title>
+<style>
+:root{--navy:#0b2447;--blue:#19376d;--gold:#f4b400;--bg:#f3f6fb;--ink:#17243a;--muted:#667085;--green:#16834a;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:clamp(20px,4vw,30px);margin:0 0 7px}header p{margin:0;color:#dce7fb}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 22px #10264a12;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:#f1f5fb;border-radius:12px;padding:13px 8px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:#17243a}.secondary{background:#e8eef8;color:var(--navy)}.danger{background:#b42318;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.start{text-align:center;padding:30px 18px}.start h2{margin-top:0}.instructions{line-height:1.7;color:#475467;text-align:left;max-width:580px;margin:20px auto}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:800;color:var(--red);background:#fff0ef;padding:9px 13px;border-radius:10px}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;background:var(--green);width:0%;transition:width .2s}
+.qmeta{color:var(--muted);font-weight:700;font-size:14px}.question{font-size:21px;line-height:1.4;margin:17px 0}
+.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;border:2px solid #e1e7f0;border-radius:12px;padding:14px;text-align:left;background:#fff;width:100%;font-weight:500;line-height:1.35}
+.option .letter{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#edf2fa;color:var(--navy);font-weight:800}
+.option.selected{border-color:var(--blue);background:#edf4ff}.option.selected .letter{background:var(--blue);color:white}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.palette{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.dot{width:36px;height:36px;padding:0;background:#edf0f5;color:#344054;border-radius:8px}.dot.done{background:#ccebd9;color:#075b30}.dot.current{outline:3px solid var(--gold)}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.result{text-align:center}.score{font-size:48px;font-weight:900;color:var(--navy);margin:10px}.pass{color:var(--green)}.fail{color:var(--red)}
+.review-item{border:1px solid #e4e9f1;border-radius:12px;padding:15px;margin:12px 0;text-align:left}
+.review-item h3{font-size:16px;margin:0 0 10px}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+footer{text-align:center;color:#7b8494;font-size:12px;padding:16px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}.question{font-size:19px}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>Rescue 1122 EMT – ETEA CBT Practice Test</h1><p>Computer-Based Test • Practice Paper</p></header>
+<div class="wrap">
+<section id="start" class="panel start">
+<h2>Welcome to the CBT Practice Test</h2>
+<p>Test yourself under exam-style conditions.</p>
+<div class="stats">
+<div class="stat"><b>60</b><span>Total MCQs</span></div>
+<div class="stat"><b>45 min</b><span>Time</span></div>
+<div class="stat"><b>24 / 60</b><span>Passing Marks</span></div>
+<div class="stat"><b>40%</b><span>Passing Percentage</span></div>
+</div>
+<div class="instructions">
+<strong>Instructions</strong>
+<ul>
+<li>Each question carries 1 mark. There is no negative marking.</li>
+<li>Select one option. The test automatically moves to the next question after you select an answer.</li>
+<li>You can use Previous and the question number buttons to review or change answers.</li>
+<li>Press Submit Test when you finish. The test also submits automatically when time runs out.</li>
+<li>Your result and answer review will appear after submission.</li>
+</ul>
+</div>
+<button class="primary" onclick="startTest()">START TEST</button>
+</section>
+
+<section id="test" class="panel hidden">
+<div class="topline"><div><strong>Rescue 1122 EMT – ETEA</strong><div class="qmeta" id="counter">Question 1 of 60</div></div><div class="timer" id="timer">45:00</div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qmeta" id="sectionLabel"></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="nav">
+<button class="secondary" id="prev" onclick="move(-1)">← Previous</button>
+<button class="secondary" id="skip" onclick="move(1)">Skip / Next →</button>
+<button class="danger" onclick="confirmSubmit()">Submit Test</button>
+</div>
+<div class="note" style="margin-top:12px">Answered questions are shown in green below. Tap any number to jump to that question.</div>
+<div class="palette" id="palette"></div>
+</section>
+
+<section id="result" class="panel result hidden">
+<h2>Test Result</h2><div class="score" id="score"></div><h2 id="status"></h2>
+<p id="summary"></p>
+<div class="stats">
+<div class="stat"><b id="correctCount">0</b><span>Correct</span></div>
+<div class="stat"><b id="incorrectCount">0</b><span>Incorrect</span></div>
+<div class="stat"><b id="unansweredCount">0</b><span>Unanswered</span></div>
+<div class="stat"><b id="percent">0%</b><span>Percentage</span></div>
+</div>
+<button class="primary" onclick="showReview()">FINAL REVIEW / ANSWER KEY</button>
+<button class="secondary" onclick="location.reload()">RESTART TEST</button>
+</section>
+
+<section id="review" class="panel hidden">
+<div class="topline"><h2>Final Review</h2><button class="secondary" onclick="backToResult()">Back to Result</button></div>
+<p class="note">Your selected answer is shown with the correct answer for each question.</p>
+<div id="reviewList"></div>
+<button class="primary" onclick="window.print()">Print Review</button>
+</section>
+</div>
+<footer>Practice material for educational use • Rescue 1122 EMT – ETEA CBT preparation</footer>
+<script>
+const data = [{"q": "How many bones are present in an adult human body?", "opts": ["200", "206", "210", "212"], "ans": 1}, {"q": "Which organ pumps blood throughout the body?", "opts": ["Brain", "Liver", "Heart", "Kidney"], "ans": 2}, {"q": "What is the normal body temperature of a healthy adult?", "opts": ["35°C", "36°C", "37°C", "39°C"], "ans": 2}, {"q": "Which hormone regulates blood glucose levels?", "opts": ["Adrenaline", "Insulin", "Thyroxine", "Estrogen"], "ans": 1}, {"q": "What does CPR stand for?", "opts": ["Cardiac Pressure Recovery", "Cardiopulmonary Resuscitation", "Cardiac Pulse Regulation", "Cardiovascular Pressure Response"], "ans": 1}, {"q": "What is the recommended chest compression rate for adult CPR?", "opts": ["40–60 per minute", "60–80 per minute", "100–120 per minute", "140–160 per minute"], "ans": 2}, {"q": "Which instrument is used to measure blood pressure?", "opts": ["Thermometer", "Glucometer", "Sphygmomanometer", "Oximeter"], "ans": 2}, {"q": "What is the normal resting pulse rate for a healthy adult?", "opts": ["20–40 beats/min", "60–100 beats/min", "110–140 beats/min", "150–180 beats/min"], "ans": 1}, {"q": "Which instrument is used to measure body temperature?", "opts": ["Thermometer", "Barometer", "Stethoscope", "Glucometer"], "ans": 0}, {"q": "What is pharmacology?", "opts": ["Study of bones", "Study of drugs and their effects", "Study of blood cells", "Study of muscles"], "ans": 1}, {"q": "Which microorganism causes tuberculosis (TB)?", "opts": ["Virus", "Fungus", "Bacteria", "Protozoa"], "ans": 2}, {"q": "What does hypertension mean?", "opts": ["Low blood sugar", "High blood pressure", "Low body temperature", "High body temperature"], "ans": 1}, {"q": "Which vitamin is produced in the skin through sunlight exposure?", "opts": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], "ans": 3}, {"q": "What is the main purpose of vaccination?", "opts": ["Cause infection", "Prevent infectious diseases", "Increase body temperature", "Treat fractures"], "ans": 1}, {"q": "Which is the largest organ of the human body?", "opts": ["Liver", "Heart", "Skin", "Lungs"], "ans": 2}, {"q": "Where does most nutrient absorption take place?", "opts": ["Stomach", "Large intestine", "Small intestine", "Esophagus"], "ans": 2}, {"q": "What is the main function of the kidneys?", "opts": ["Pump blood", "Digest food", "Filter blood and produce urine", "Control breathing"], "ans": 2}, {"q": "Which part of the respiratory system is responsible for gas exchange?", "opts": ["Trachea", "Bronchi", "Alveoli", "Larynx"], "ans": 2}, {"q": "What is the main purpose of wound dressing?", "opts": ["Increase bleeding", "Protect the wound from infection", "Increase pain", "Delay healing"], "ans": 1}, {"q": "What is pathology?", "opts": ["Study of diseases", "Study of medicines", "Study of nutrition", "Study of exercise"], "ans": 0}, {"q": "Which disease primarily affects the lungs and is caused by Mycobacterium tuberculosis?", "opts": ["Malaria", "Tuberculosis", "Typhoid", "Hepatitis"], "ans": 1}, {"q": "Diabetes Mellitus is mainly associated with which condition?", "opts": ["High blood glucose", "Low blood pressure", "High body temperature", "Low oxygen level"], "ans": 0}, {"q": "Asthma mainly affects which organ?", "opts": ["Kidney", "Liver", "Lungs", "Heart"], "ans": 2}, {"q": "Malaria is transmitted through the bite of which mosquito?", "opts": ["Male Anopheles", "Female Anopheles", "Aedes", "Culex"], "ans": 1}, {"q": "Which of the following is a common symptom of dehydration?", "opts": ["Excessive urination", "Dry mouth and thirst", "Weight gain", "Increased appetite"], "ans": 1}, {"q": "Which microorganism causes Hepatitis B?", "opts": ["Bacterium", "Fungus", "Virus", "Parasite"], "ans": 2}, {"q": "What is the point inside the Earth where an earthquake originates called?", "opts": ["Epicenter", "Hypocenter", "Fault Line", "Seismic Zone"], "ans": 1}, {"q": "Which earthquake-prone region is located in northern Pakistan?", "opts": ["Thar Desert", "Hindu Kush Region", "Cholistan Desert", "Indus Delta"], "ans": 1}, {"q": "What is a major cause of floods in Pakistan during the monsoon season?", "opts": ["Heavy rainfall", "Earthquakes", "Drought", "Volcanic eruptions"], "ans": 0}, {"q": "Which organization provides emergency rescue services in Khyber Pakhtunkhwa?", "opts": ["NADRA", "Rescue 1122", "WAPDA", "FIA"], "ans": 1}, {"q": "What is the first priority during a building collapse rescue operation?", "opts": ["Enter immediately", "Ensure scene safety", "Remove all debris quickly", "Give food to victims"], "ans": 1}, {"q": "What does RTA stand for?", "opts": ["Road Traffic Accident", "Rescue Transport Action", "Road Treatment Area", "Rapid Traffic Assistance"], "ans": 0}, {"q": "Which device can be used to locate victims trapped under building debris?", "opts": ["Thermometer", "Search camera", "Stethoscope", "Sphygmomanometer"], "ans": 1}, {"q": "What does disaster preparedness mean?", "opts": ["Taking action after disaster only", "Planning and training before a disaster", "Ignoring potential hazards", "Rebuilding damaged houses only"], "ans": 1}, {"q": "Which three elements are required for fire to start?", "opts": ["Fuel, Oxygen and Heat", "Water, Fuel and Smoke", "Oxygen, Water and Carbon dioxide", "Heat, Water and Nitrogen"], "ans": 0}, {"q": "Which element of the fire triangle is removed when water is used to extinguish an ordinary solid-material fire?", "opts": ["Fuel", "Oxygen", "Heat", "Smoke"], "ans": 2}, {"q": "Which fire extinguisher is suitable for an energized electrical equipment fire?", "opts": ["Water extinguisher", "CO₂ extinguisher", "Water bucket", "Wet cloth"], "ans": 1}, {"q": "What is the process of preventing oxygen from reaching the fire called?", "opts": ["Cooling", "Fuel removal", "Smothering", "Heating"], "ans": 2}, {"q": "Choose the correct spelling.", "opts": ["Emerjency", "Emergency", "Emargency", "Emergensy"], "ans": 1}, {"q": "What is the plural of \"Child\"?", "opts": ["Childs", "Childes", "Children", "Childrens"], "ans": 2}, {"q": "Choose the correct article: He is ___ honest man.", "opts": ["A", "An", "The", "No article"], "ans": 1}, {"q": "What is the opposite of \"Brave\"?", "opts": ["Courageous", "Strong", "Cowardly", "Fearless"], "ans": 2}, {"q": "Choose the correct verb: She ___ to school every day.", "opts": ["Go", "Goes", "Going", "Gone"], "ans": 1}, {"q": "What is the past tense of \"Write\"?", "opts": ["Written", "Writing", "Wrote", "Writes"], "ans": 2}, {"q": "Choose the synonym of \"Happy\".", "opts": ["Sad", "Angry", "Glad", "Weak"], "ans": 2}, {"q": "Identify the noun: \"Ali is a doctor.\"", "opts": ["Is", "Ali", "A", "The"], "ans": 1}, {"q": "Choose the correct preposition: He is interested ___ English.", "opts": ["On", "At", "In", "For"], "ans": 2}, {"q": "Choose the correct sentence.", "opts": ["He are playing cricket.", "He is playing cricket.", "He am playing cricket.", "He be playing cricket."], "ans": 1}, {"q": "What is the opposite of \"Increase\"?", "opts": ["Improve", "Decrease", "Expand", "Develop"], "ans": 1}, {"q": "Choose the correct pronoun: Ahmed is a student. ___ is hardworking.", "opts": ["She", "They", "He", "It"], "ans": 2}, {"q": "When did Pakistan become independent?", "opts": ["23 March 1940", "14 August 1947", "15 August 1947", "25 December 1947"], "ans": 1}, {"q": "Who was the founder of Pakistan?", "opts": ["Allama Iqbal", "Liaquat Ali Khan", "Quaid-e-Azam Muhammad Ali Jinnah", "Sir Syed Ahmad Khan"], "ans": 2}, {"q": "What is the capital of Pakistan?", "opts": ["Karachi", "Lahore", "Peshawar", "Islamabad"], "ans": 3}, {"q": "What is the national language of Pakistan?", "opts": ["English", "Punjabi", "Urdu", "Pashto"], "ans": 2}, {"q": "Which is the highest mountain peak in Pakistan?", "opts": ["Nanga Parbat", "K2", "Tirich Mir", "Rakaposhi"], "ans": 1}, {"q": "Which is the largest province of Pakistan by area?", "opts": ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan"], "ans": 3}, {"q": "Who presented the Pakistan Resolution in 1940?", "opts": ["Liaquat Ali Khan", "A.K. Fazlul Huq", "Allama Iqbal", "Sir Syed Ahmad Khan"], "ans": 1}, {"q": "What is the national animal of Pakistan?", "opts": ["Lion", "Markhor", "Snow Leopard", "Deer"], "ans": 1}, {"q": "Which is the longest river in Pakistan?", "opts": ["River Jhelum", "River Chenab", "River Ravi", "River Indus"], "ans": 3}, {"q": "When was the first Constitution of Pakistan enforced?", "opts": ["1947", "1956", "1962", "1973"], "ans": 1}];
+let answers = Array(data.length).fill(null), current = 0, remaining = 45*60, clock = null, submitted = false;
+const letters = ["A","B","C","D"];
+function sectionFor(i){if(i<26)return "Medical & Basic Health Sciences";if(i<38)return "Emergency & Disaster Management";if(i<50)return "Basic English";return "General Knowledge (Pakistan)"}
+function startTest(){
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("test").classList.remove("hidden");
+ render(); clock=setInterval(tick,1000);
+}
+function tick(){
+ if(submitted)return; remaining--;
+ let m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");
+ document.getElementById("timer").textContent=m+":"+s;
+ if(remaining<=0){clearInterval(clock);submitTest(true)}
+}
+function render(){
+ const item=data[current];
+ document.getElementById("counter").textContent=`Question ${current+1} of ${data.length}`;
+ document.getElementById("sectionLabel").textContent=sectionFor(current);
+ document.getElementById("question").textContent=`Q${current+1}. ${item.q}`;
+ document.getElementById("bar").style.width=((current+1)/data.length*100)+"%";
+ const box=document.getElementById("options");box.innerHTML="";
+ item.opts.forEach((opt,j)=>{
+  const b=document.createElement("button");b.className="option"+(answers[current]===j?" selected":"");
+  const l=document.createElement("span");l.className="letter";l.textContent=letters[j];
+  const t=document.createElement("span");t.textContent=opt;b.append(l,t);
+  b.onclick=()=>choose(j);box.appendChild(b);
+ });
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("skip").textContent=current===data.length-1?"Go to First ↺":"Skip / Next →";
+ renderPalette();
+}
+function choose(j){if(submitted)return;answers[current]=j;renderPalette();if(current<data.length-1){current++;render()}else{render()}}
+function move(d){current=(current+d+data.length)%data.length;render()}
+function renderPalette(){
+ const p=document.getElementById("palette");p.innerHTML="";
+ answers.forEach((a,i)=>{const b=document.createElement("button");b.className="dot"+(a!==null?" done":"")+(i===current?" current":"");b.textContent=i+1;b.onclick=()=>{current=i;render()};p.appendChild(b)});
+}
+function confirmSubmit(){const unanswered=answers.filter(x=>x===null).length;let msg="Submit your test now?";if(unanswered)msg+=`\n${unanswered} question(s) are unanswered.`;if(confirm(msg))submitTest(false)}
+function submitTest(auto){
+ if(submitted)return;submitted=true;clearInterval(clock);
+ const correct=answers.reduce((n,a,i)=>n+(a===data[i].ans?1:0),0);
+ const unanswered=answers.filter(a=>a===null).length, incorrect=data.length-correct-unanswered, pct=Math.round(correct/data.length*100);
+ document.getElementById("test").classList.add("hidden");document.getElementById("result").classList.remove("hidden");
+ document.getElementById("score").textContent=`${correct} / ${data.length}`;
+ const passed=correct>=24;document.getElementById("status").textContent=passed?"PASSED":"NOT PASSED";document.getElementById("status").className=passed?"pass":"fail";
+ document.getElementById("summary").textContent=(auto?"Time is over. Your test was submitted automatically. ":"")+(passed?"Congratulations! You have achieved the passing score.":"You need at least 24 marks (40%) to pass.");
+ document.getElementById("correctCount").textContent=correct;document.getElementById("incorrectCount").textContent=incorrect;document.getElementById("unansweredCount").textContent=unanswered;document.getElementById("percent").textContent=pct+"%";
+}
+function showReview(){
+ document.getElementById("result").classList.add("hidden");document.getElementById("review").classList.remove("hidden");
+ const list=document.getElementById("reviewList");list.innerHTML="";
+ data.forEach((q,i)=>{
+  const div=document.createElement("div");div.className="review-item";
+  const h=document.createElement("h3");h.textContent=`Q${i+1}. ${q.q}`;div.appendChild(h);
+  q.opts.forEach((o,j)=>{
+   const p=document.createElement("p");p.textContent=`${letters[j]}) ${o}`;
+   if(j===q.ans)p.className="correct";
+   if(answers[i]===j&&j!==q.ans)p.className="wrong";
+   div.appendChild(p);
+  });
+  const info=document.createElement("p");
+  if(answers[i]===null){info.textContent="Your answer: Not answered.";info.className="wrong"}
+  else{info.textContent=`Your answer: ${letters[answers[i]]}. ${answers[i]===q.ans?"Correct":"Incorrect"}.`;info.className=answers[i]===q.ans?"correct":"wrong"}
+  div.appendChild(info);list.appendChild(div);
+ });
+}
+function backToResult(){document.getElementById("review").classList.add("hidden");document.getElementById("result").classList.remove("hidden")}
+</script>
+</body></html>
